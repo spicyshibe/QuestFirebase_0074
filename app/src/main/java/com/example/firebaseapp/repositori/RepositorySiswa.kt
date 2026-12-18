@@ -3,7 +3,6 @@ package com.example.firebaseapp.repositori
 import com.example.firebaseapp.modeldata.Siswa
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
-import kotlin.math.truncate
 
 interface RepositorySiswa {
     suspend fun getDataSiswa(): List<Siswa>
