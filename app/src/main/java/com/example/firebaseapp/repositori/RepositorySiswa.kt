@@ -19,7 +19,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         return try {
             collection.get().await().documents.map { doc ->
                 Siswa(
-                    id = doc.getLong("id")?: 0,
+                    id = doc.getLong("id")?.toLong() ?: 0,
                     nama = doc.getString("nama") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
@@ -46,7 +46,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             val query = collection.whereEqualTo("id", id).get().await()
             query.documents.firstOrNull()?.let { doc ->
                 Siswa(
-                    id = doc.getLong("id") ?: 0,
+                    id = doc.getLong("id")?.toLong() ?: 0,
                     nama = doc.getString("nama") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
